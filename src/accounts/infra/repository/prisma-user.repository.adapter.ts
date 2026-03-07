@@ -85,6 +85,16 @@ export class PrismaUserRepositoryAdapter implements IUserRepository {
     return row ? this.toDomain(row) : null;
   }
 
+  async findByActivationToken(token: string): Promise<User | null> {
+    const row = await this.prisma.user.findFirst({ where: { activationToken: token } });
+    return row ? this.toDomain(row) : null;
+  }
+
+  async findByResetPasswordToken(token: string): Promise<User | null> {
+    const row = await this.prisma.user.findFirst({ where: { resetPasswordToken: token } });
+    return row ? this.toDomain(row) : null;
+  }
+
   async findAll(): Promise<User[]> {
     const rows = await this.prisma.user.findMany();
     return rows.map((row) => this.toDomain(row));

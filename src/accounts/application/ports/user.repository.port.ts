@@ -13,6 +13,8 @@ export interface IUserRepository {
   findById(id: number): Promise<User | null>;
   findByEmail(email: string): Promise<User | null>;
   findByUsername(username: string): Promise<User | null>;
+  findByActivationToken(token: string): Promise<User | null>;
+  findByResetPasswordToken(token: string): Promise<User | null>;
   findAll(): Promise<User[]>;
   delete(id: number): Promise<void>;
 }
